@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: my-gateway
+  r2dbc:
+    url: r2dbc:mysql://localhost:3306/spring
+    username: root
+    password: root
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.data.repository: DEBUG
+    org.springframework.r2dbc.core: DEBUG
+    org.springframework.cloud.loadbalancer: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh, health, info
+
+
+route:
+  locator:
+    props:
+      type: LB
